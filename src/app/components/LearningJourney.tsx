@@ -33,7 +33,7 @@ export default function LearningJourney() {
           <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg">
             B.Tech Computer Science and Engineering at Amrita School of Computing, Chennai.
             <span className="ml-2 font-semibold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              CGPA: 8.48 ✦
+              CGPA: 8.38 ✦
             </span>
           </p>
         </div>
