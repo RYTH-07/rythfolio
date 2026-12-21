@@ -51,7 +51,7 @@ export default function Navigation() {
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="text-base font-semibold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors tracking-wide"
-              style={{ fontFamily: "Poppins, sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               CR
             </button>

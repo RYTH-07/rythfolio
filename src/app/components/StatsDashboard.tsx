@@ -38,7 +38,7 @@ export default function StatsDashboard() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent" style={{ fontFamily: "Poppins, sans-serif" }}>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent" style={{ fontFamily: "var(--font-display)" }}>
             Stats Dashboard
           </h2>
           <p className="text-foreground/60">Real stats from Codolio — actively growing.</p>

@@ -13,19 +13,13 @@ import Guestbook from "./components/Guestbook";
 import Footer from "./components/Footer";
 import SideNav from "./components/SideNav";
 import ScrollToTop from "./components/ScrollToTop";
-import CursorSpotlight from "./components/CursorSpotlight";
-import CustomCursor from "./components/CustomCursor";
 import ProgressBar from "./components/ProgressBar";
-import PageLoader from "./components/PageLoader";
 import MobileBottomNav from "./components/MobileBottomNav";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-x-hidden">
-      <PageLoader />
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ProgressBar />
-      <CursorSpotlight />
-      <CustomCursor />
       <Navigation />
       <SideNav />
       <main className="pb-16 lg:pb-0">

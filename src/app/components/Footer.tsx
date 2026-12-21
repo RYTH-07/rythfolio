@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <p className="text-base font-semibold text-gray-900 dark:text-white mb-1" style={{ fontFamily: "Poppins, sans-serif" }}>
+            <p className="text-base font-semibold text-gray-900 dark:text-white mb-1" style={{ fontFamily: "var(--font-display)" }}>
               C Rythan
             </p>
             <p className="text-xs text-gray-400 dark:text-gray-500">Computer Science Student</p>

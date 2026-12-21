@@ -116,7 +116,7 @@ export default function SkillsGlobe() {
 
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.font = `${isHov ? 700 : 600} ${isHov ? fs + 2 : fs}px Poppins, sans-serif`;
+        ctx.font = `${isHov ? 700 : 600} ${isHov ? fs + 2 : fs}px 'Bricolage Grotesque', sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 

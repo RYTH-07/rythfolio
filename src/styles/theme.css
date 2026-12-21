@@ -189,3 +189,32 @@
     line-height: 1.5;
   }
 }
+
+/* campus-id tokens */
+:root {
+  --background: #F7F8FA;
+  --foreground: #14213D;
+  --primary: #A4123F;
+  --primary-foreground: #FFFFFF;
+  --muted-foreground: #5B667A;
+  --ring: #A4123F;
+  --live: #0F8A6C;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+}
+.dark {
+  --background: #101828;
+  --foreground: #F7F8FA;
+  --primary: #C8275A;
+  --primary-foreground: #FFFFFF;
+  --muted-foreground: #A3ADC2;
+  --ring: #E0487A;
+  --live: #34C7A0;
+}
+@theme inline {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --color-strap: var(--primary);
+  --color-live: var(--live);
+}
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); }
+}
