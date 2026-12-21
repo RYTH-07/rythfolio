@@ -1,3 +1,4 @@
+import { AnimatedThemeToggler } from "@/app/components/ui/animated-theme-toggler";
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
 
@@ -66,23 +67,11 @@ export default function Navigation() {
                   {item.label}
                 </button>
               ))}
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
+              <AnimatedThemeToggler className="p-2 text-muted-foreground hover:text-foreground [&_svg]:size-4" />
             </div>
 
             <div className="flex items-center gap-1 md:hidden">
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
+              <AnimatedThemeToggler className="p-2 text-muted-foreground hover:text-foreground [&_svg]:size-4" />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="p-2 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"

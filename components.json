@@ -3,7 +3,12 @@
   "style": "new-york",
   "rsc": false,
   "tsx": true,
-  "tailwind": { "config": "", "css": "src/styles/theme.css", "baseColor": "neutral", "cssVariables": true },
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/theme.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
   "aliases": {
     "components": "@/app/components",
     "ui": "@/app/components/ui",
@@ -11,5 +16,8 @@
     "hooks": "@/app/hooks",
     "lib": "@/app/lib"
   },
-  "registries": { "@react-bits": "https://reactbits.dev/r/{name}.json" }
+  "registries": {
+    "@react-bits": "https://reactbits.dev/r/{name}.json",
+    "@magicui": "https://magicui.design/r/{name}"
+  }
 }

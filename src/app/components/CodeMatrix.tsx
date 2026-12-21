@@ -1,3 +1,4 @@
+import { BorderBeam } from "@/app/components/ui/border-beam";
 import { useEffect, useState } from "react";
 import CountUp from "@/app/components/CountUp";
 
@@ -49,7 +50,8 @@ export default function CodeMatrix() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl font-bold mb-10">Code Matrix</h2>
         <div className="grid sm:grid-cols-2 gap-5">
-          <div className={card}>
+          <div className={card + " relative overflow-hidden"}>
+            <BorderBeam size={90} duration={7} colorFrom="#3F63AD" colorTo="#7FA2E8" />
             <h3 className="text-muted-foreground text-sm">Problems solved</h3>
             <p className="text-7xl font-bold text-strap dark:text-foreground my-4">
               {total === undefined ? "…" : <CountUp to={total} duration={1.5} />}

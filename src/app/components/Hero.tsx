@@ -77,7 +77,7 @@ export default function Hero() {
           {show3D ? (
             <ErrorBoundary fallback={still}>
               <Suspense fallback={still}>
-                <Lanyard frontImage={BADGE} strapColor="#1E3A6E" size={0.6} strapLength={0.45} breeze={0} intro={false} />
+                <Lanyard frontImage={BADGE} strapColor="#1E3A6E" size={0.6} strapLength={0.45} breeze={0.35} intro />
               </Suspense>
             </ErrorBoundary>
           ) : still}
