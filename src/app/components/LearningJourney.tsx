@@ -3,6 +3,16 @@ import { motion } from "motion/react";
 export default function LearningJourney() {
   const semesters = [
     {
+      label: "Semester 3",
+      year: "2026-27",
+      current: false,
+      title: "DSA & Programming in C",
+      description: "Data Structures and Algorithms (arrays, linked lists, stacks and queues, trees, graphs, sorting and searching, complexity analysis) and Programming in C (pointers, memory management, structures, functions and recursion, file handling).",
+      sgpa: "8.20",
+      sgpaColor: "from-cyan-400 to-emerald-500",
+      glowColor: "rgba(34,211,238,0.5)",
+    },
+    {
       label: "Semester 2",
       year: "2025-26",
       current: false,
@@ -33,7 +43,7 @@ export default function LearningJourney() {
           <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg">
             B.Tech Computer Science and Engineering at Amrita School of Computing, Chennai.
             <span className="ml-2 font-semibold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              CGPA: 8.48 ✦
+              CGPA: 8.38 ✦
             </span>
           </p>
         </div>
