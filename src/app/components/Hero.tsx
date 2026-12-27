@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Github, Linkedin, ExternalLink } from "lucide-react";
-import { useEffect, useState, useRef } from "react";
+import { lazy, Suspense, useEffect, useState, useRef } from "react";
+import VerifiedSeal from "./VerifiedSeal";
 
 function CountUp({ value, label, suffix, decimal, delay, special }: { value: number; label: string; suffix: string; decimal?: boolean; delay: number; special?: boolean }) {
   const [count, setCount] = useState(0);
@@ -155,7 +156,24 @@ function ParticleCanvas() {
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ opacity: 0.35 }} />;
 }
 
+
+const Lanyard = lazy(() => import("@/app/components/Lanyard"));
+const MEDIA = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+function useShow3D() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia(MEDIA);
+    const webgl = !!document.createElement("canvas").getContext("webgl2");
+    const update = () => setShow(media.matches && webgl);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return show;
+}
+
 export default function Hero() {
+  const show3D = useShow3D();
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -176,6 +194,20 @@ export default function Hero() {
     return () => clearTimeout(timeout);
   }, [displayed, deleting, roleIndex]);
 
+  const photoCard = (<div className="relative">
+
+            <div className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl">
+              <img src="/Profile.jpeg" alt="C Rythan" className="w-full h-full object-cover" />
+            </div>
+            <div className="absolute -bottom-3 -right-3 bg-white dark:bg-gray-900 rounded-xl px-3 py-2 shadow-lg border border-gray-100 dark:border-gray-800">
+              <p className="text-xs font-semibold text-gray-900 dark:text-white">Open to Internships</p>
+              <div className="flex items-center gap-1 mt-0.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                <p className="text-xs text-gray-400">Available 2026</p>
+              </div>
+            </div>
+          </div>);
+
   return (
     <section id="hero" className="relative min-h-screen flex items-center bg-white dark:bg-gray-950 overflow-hidden">
       <ErrorBoundary fallback={null}>
@@ -192,10 +224,7 @@ export default function Hero() {
               <span className="block text-2xl sm:text-3xl font-medium text-gray-500 dark:text-gray-400 mb-2">Hi, I am</span>
               <span className="inline-flex items-center gap-3">
                 C Rythan
-                <svg className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0" viewBox="0 0 24 24" fill="none">
-                  <path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-.497 3.842 3.745 3.745 0 01-3.843.497A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 01-3.842-.497 3.745 3.745 0 01-.497-3.842A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 01.497-3.842 3.745 3.745 0 013.842-.497A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.842.497 3.745 3.745 0 01.497 3.842A3.745 3.745 0 0121 12z" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M9 12.75L11.25 15 15 9.75" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+                <VerifiedSeal />
               </span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="text-lg text-gray-500 dark:text-gray-400 mb-8 leading-relaxed max-w-lg">
@@ -229,24 +258,20 @@ export default function Hero() {
             </motion.div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.2 }} className="flex-shrink-0 relative">
-
-            <div className="relative w-56 h-56 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl">
-              <img src="/Profile.jpeg" alt="C Rythan" className="w-full h-full object-cover" />
-            </div>
-            <div className="absolute -bottom-3 -right-3 bg-white dark:bg-gray-900 rounded-xl px-3 py-2 shadow-lg border border-gray-100 dark:border-gray-800">
-              <p className="text-xs font-semibold text-gray-900 dark:text-white">Open to Internships</p>
-              <div className="flex items-center gap-1 mt-0.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                <p className="text-xs text-gray-400">Available 2026</p>
+            {show3D ? (
+              <div className="relative w-[28rem] h-[34rem] -my-16 -ml-10">
+                <ErrorBoundary fallback={photoCard}><Suspense fallback={photoCard}>
+                  <Lanyard frontImage="/badge-front.jpg" strapColor="#1E40AF" size={0.6} strapLength={0.45} breeze={0.35} />
+                </Suspense></ErrorBoundary>
               </div>
-            </div>
+            ) : photoCard}
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="mt-16 pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-8">
           {[
             { value: 3, label: "Projects", suffix: "" },
-            { value: 60, label: "Problems Solved", suffix: "+" },
-            { value: 8.48, label: "CGPA", suffix: "", decimal: true, special: true },
+            { value: 106, label: "Problems Solved", suffix: "+" },
+            { value: 8.38, label: "CGPA", suffix: "", decimal: true, special: true },
             { value: 1, label: "Certification", suffix: "" },
           ].map((stat, i) => (
             <CountUp key={stat.label} {...stat} delay={0.9 + i * 0.1} />

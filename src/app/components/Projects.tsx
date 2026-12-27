@@ -1,90 +1,57 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, Github, Globe, Play } from "lucide-react";
 import { motion } from "motion/react";
+import { projects, type Project } from "../data/projects";
+
+const pill = "inline-flex items-center gap-1 rounded-md bg-black/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-black";
+
+function Cover({ project }: { project: Project }) {
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700">
+      {project.image ? (
+        <motion.img src={project.image} alt={project.title} className={project.fit === "contain" ? "h-full w-full object-contain bg-gradient-to-br from-gray-900 to-gray-950" : "h-full w-full object-cover object-top"} whileHover={{ scale: 1.05 }} transition={{ duration: 0.4 }} />
+      ) : (
+        <div className="grid h-full place-items-center text-5xl font-bold text-white/90 [background-image:radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:16px_16px]">
+          {project.title.split(/[ :]/)[0]}
+        </div>
+      )}
+      <div className="absolute right-3 top-3 flex gap-2">
+        {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer" className={pill}><Globe className="h-3 w-3" /> Website</a>}
+        {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className={pill}><Play className="h-3 w-3" /> Demo</a>}
+        {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" className={pill}><Github className="h-3 w-3" /> Source</a>}
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "MAY — Personal AI Assistant",
-      description: "Personal AI assistant powered by Claude Sonnet 4.5. Features real-time web search, Google Calendar, Gmail and Tasks integration, persistent memory via Supabase + pgvector semantic search, React Native mobile app with Chat, Dashboard and Memory screens, and voice TTS responses. Deployed on Render.",
-      tags: ["Claude Sonnet", "React Native", "Supabase", "pgvector", "Google APIs", "TTS", "Render"],
-      github: "https://github.com/RYTH-07/MAY",
-      demo: null,
-      featured: true,
-      badge: "AI Project",
-      badgeColor: "bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400",
-    },
-    {
-      title: "Rythfolio",
-      description: "Personal developer portfolio built with React, Vite, and Tailwind CSS v4. Features live GitHub contribution heatmap, dynamic LeetCode stats, 3D skills globe, Supabase guestbook, EmailJS contact form, particle canvas animation, and dark/light mode. Deployed on Vercel with auto CI/CD.",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "Vercel", "Supabase"],
-      github: "https://github.com/RYTH-07/rythfolio",
-      demo: "https://rythfolio.vercel.app/",
-      featured: true,
-      badge: "Featured",
-      badgeColor: "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400",
-    },
-    {
-      title: "Neural Lens",
-      description: "An interactive, zero-framework SPA field guide for NLP and LLM concepts. Features real-time tokenization demos, self-attention visualizations, and a scored quiz. Built for CSE students with no build step required.",
-      tags: ["HTML", "CSS", "JavaScript", "NLP", "LLM"],
-      github: "https://github.com/RYTH-07/neural-lens",
-      demo: "https://ryth-07.github.io/neural-lens/",
-      featured: false,
-      badge: null,
-      badgeColor: "",
-    },
-  ];
-
   return (
     <section id="projects" className="py-20 bg-white dark:bg-gray-950">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="mb-12">
-          <p className="text-xs font-semibold tracking-widest uppercase text-blue-600 dark:text-blue-400 mb-2">Work</p>
-          <h2 className="text-3xl font-semibold text-gray-900 dark:text-white">Projects</h2>
-          <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg">
-            Projects built across academic and personal contexts. More coming soon.
-          </p>
+        <div className="mb-12 text-center">
+          <span className="inline-block rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold text-white dark:bg-white dark:text-gray-900">My Projects</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Check out my latest work</h2>
+          <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Built across academic and personal contexts. Here are a few of my favorites.</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {projects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className={"rounded-xl border bg-white dark:bg-gray-950 p-6 flex flex-col transition-shadow hover:shadow-lg hover:shadow-blue-500/10 " +
-                (project.featured
-                  ? "border-blue-200 dark:border-blue-800"
-                  : "border-gray-200 dark:border-gray-800"
-                )}
-            >
-              {project.badge && (
-                <span className={"self-start text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3 " + project.badgeColor}>
-                  {project.badge}
-                </span>
-              )}
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{project.title}</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed flex-1 mb-4">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="text-xs px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                    {tag}
-                  </span>
-                ))}
+            <motion.article key={project.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: (i % 2) * 0.12 }} whileHover={{ y: -6 }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:shadow-blue-500/10 dark:border-gray-800 dark:bg-gray-900">
+              <Cover project={project} />
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold text-gray-900 dark:text-white">{project.title}</h3>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                {project.period && <p className="mt-1 text-xs text-gray-400">{project.period}</p>}
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">{project.description}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((t) => (
+                    <span key={t} className="rounded-md border border-gray-200 px-2 py-0.5 text-xs text-gray-700 dark:border-gray-700 dark:text-gray-300">{t}</span>
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center gap-4 pt-4 border-t border-gray-100 dark:border-gray-800">
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium">
-                  <Github className="w-3.5 h-3.5" /> GitHub
-                </a>
-                {project.demo && (
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium">
-                    <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-                  </a>
-                )}
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
